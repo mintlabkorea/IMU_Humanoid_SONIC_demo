@@ -1,0 +1,6 @@
+chumpy
+open3d
+pybullet
+qpsolvers
+numpy-quaternion
+vctoolkit==0.1.5.39

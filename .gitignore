@@ -1,0 +1,89 @@
+# Large directories (data/checkpoints)
+IsaacLab/
+Backup/
+unitree/
+Sophus/
+g2o/
+carticulate/
+movella_sdk/
+learning_retargeting/
+
+# Data & checkpoints
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.bin
+*.safetensors
+wandb/
+logs/
+outputs/
+checkpoints/
+data/
+datasets/
+
+# Large files
+*.zip
+*.tar.gz
+*.tar
+*.webm
+*.mp4
+*.avi
+*.bag
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.eggs/
+*.egg-info/
+.venv/
+venv/
+.conda/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+build/
+dist/
+*.so
+*.egg
+
+# Nested git repos
+GMR/.git/
+GlobalPose/.git/
+TWIST/.git/
+residual_rl_sample/.git/
+Residual_RL/.git/
+
+# Not part of the published repo (demo + paper-final only); kept on disk
+Final/
+Residual_RL/
+kimodo_refine/
+
+# Published checkpoints (exceptions to *.pt)
+!TWIST/assets/twist_general_motion_tracker.pt
+!TWIST/assets/dual_students/dual_paired_v2_lowmu_stu-30000-jit.pt
+
+# Upstream TWIST training framework: not redistributed, fetch from
+# github.com/YanjieZe/TWIST (see README). Our overlay files inside these folders
+# are already tracked; add new ones with `git add -f`.
+TWIST/legged_gym/
+TWIST/rsl_rl/
+TWIST/pose/
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json
+
+# Claude Code project instructions (local only)
+CLAUDE.md
