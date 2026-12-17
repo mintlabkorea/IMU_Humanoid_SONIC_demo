@@ -66,18 +66,12 @@ TWIST/.git/
 residual_rl_sample/.git/
 Residual_RL/.git/
 
-# Not part of the published repo (demo + paper-final only); kept on disk
+# Not part of the published repo; kept on disk
 Final/
 Residual_RL/
 kimodo_refine/
 
-# Published checkpoints (exceptions to *.pt)
-!TWIST/assets/twist_general_motion_tracker.pt
-!TWIST/assets/dual_students/dual_paired_v2_lowmu_stu-30000-jit.pt
-
-# Upstream TWIST training framework: not redistributed, fetch from
-# github.com/YanjieZe/TWIST (see docs/paper-policy.md). Our overlay files inside these folders
-# are already tracked; add new ones with `git add -f`.
+# TWIST training framework (github.com/YanjieZe/TWIST): not part of this repo
 TWIST/legged_gym/
 TWIST/rsl_rl/
 TWIST/pose/

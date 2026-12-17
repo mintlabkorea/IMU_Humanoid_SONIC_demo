@@ -1,4 +1,4 @@
-# IMU_Humanoid
+# IMU_Humanoid_SONIC_demo
 
 Inertial-only whole-body teleoperation of a Unitree G1. A person wearing six Xsens
 Awinda IMUs moves, and the robot follows:
@@ -8,8 +8,6 @@ Awinda IMUs → GlobalPose → SMPL pose ──ZMQ──→ SONIC policy → G1 
 ```
 
 The demo runs on [NVIDIA SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl).
-The paper's own policy and training code are on a separate page:
-[docs/paper-policy.md](docs/paper-policy.md).
 
 **데모 조작 매뉴얼(한국어):** 저장소를 받은 뒤 `SONIC/demo/manual.html`을 브라우저로 여세요.
 
