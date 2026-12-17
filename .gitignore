@@ -76,7 +76,7 @@ kimodo_refine/
 !TWIST/assets/dual_students/dual_paired_v2_lowmu_stu-30000-jit.pt
 
 # Upstream TWIST training framework: not redistributed, fetch from
-# github.com/YanjieZe/TWIST (see README). Our overlay files inside these folders
+# github.com/YanjieZe/TWIST (see docs/paper-policy.md). Our overlay files inside these folders
 # are already tracked; add new ones with `git add -f`.
 TWIST/legged_gym/
 TWIST/rsl_rl/
