@@ -69,8 +69,9 @@
 
 <h3>2. 센서 연결과 보정 <span class="where">(GUI)</span></h3>
 <ol>
-  <li><b>Scan &amp; Connect</b> → <b>Enable Radio</b>를 누르고, 센서 6개의 <b>St</b> 표시가 모두 초록색이 되는지 봅니다.</li>
-  <li><b>Start Measurement</b>를 누르고 로그에 <code>IMU pipeline ready</code>가 나올 때까지 기다립니다.</li>
+  <li><b>Scan &amp; Connect</b> → <b>Enable Radio</b>를 누르고, 로그에 센서 6개가 <code>connected</code>로 나올 때까지 기다립니다.</li>
+  <li><b>Load</b>를 눌러 저장된 센서 위치를 불러옵니다. 센서에 적힌 번호와 실제로 찬 위치가 화면의 표와 같은지 확인합니다.</li>
+  <li><b>Start Measurement</b>를 누르고 로그에 <code>IMU pipeline ready</code>가 나올 때까지 기다립니다. 센서 6개의 <b>St</b> 표시가 모두 초록색이어야 합니다.</li>
   <li><b>Calibration</b>을 누릅니다. 착용자는 로그 안내대로 합니다.
     <br>차렷 자세로 3초 정지 → 앞으로 <b>한 걸음</b> → 다시 차렷 자세로 정지</li>
   <li><code>Calibration SUCCESS</code>가 나오면 완료입니다. <code>FAILED</code>면 처음 자리로 돌아가 자동으로 다시 시작되는 안내를 따릅니다.</li>
@@ -133,7 +134,8 @@
   <tr><td>"한글 입력 상태라면…"</td><td>한/영 키를 누르고 다시 실행합니다.</td></tr>
   <tr><td><kbd>Enter</kbd>를 눌렀는데 안 따라 함</td><td>GUI에서 <b>Start</b>를 눌렀는지, 로그에 <code>[SONIC] streaming SMPL</code>이 있는지 봅니다.</td></tr>
   <tr><td>로봇이 엉뚱한 쪽을 봄</td><td>착용자가 정면을 보고 선 뒤 <kbd>i</kbd>를 누릅니다.</td></tr>
-  <tr><td>GUI 로그에 <code>GPNet stale</code></td><td>센서 신호가 0.5초 넘게 끊겼습니다. 로봇은 마지막 자세로 멈춰 있습니다. <kbd>Enter</kbd>로 따라 하기를 끄고 센서 배터리와 수신기를 확인합니다.</td></tr>
+  <tr><td>GUI 로그에 <code>GPNet stale</code></td><td>자세 계산이 0.5초 넘게 멈춰 보내기가 중단됐습니다. 로봇은 마지막 자세로 멈춰 있습니다. <kbd>Enter</kbd>로 따라 하기를 끄고 GUI에서 <b>Start</b>를 다시 누릅니다.</td></tr>
+  <tr><td>로봇 일부가 안 움직이거나 자세가 이상함</td><td>센서 하나가 끊기면 마지막 값이 그대로 쓰입니다. <kbd>Enter</kbd>로 따라 하기를 끄고 표의 <code>pkt/s</code>와 <code>Batt</code>, 센서 위치를 확인합니다.</td></tr>
 </table>
 
 <h2>로봇 없이 연습하기</h2>
@@ -145,6 +147,7 @@
 <ul>
   <li>실제 로봇: 갠트리에서 안정적으로 서는 것까지 확인했습니다(2026-12-15).</li>
   <li>시뮬레이션: 센서를 찬 사람의 동작 따라 하기, 녹화된 걷기·회전·스쿼트·킥을 확인했습니다.</li>
+  <li>센서 연결 화면(GUI)은 2026-12-17에 새로 정리했습니다. 가짜 센서로는 확인했고, 실제 센서로는 아직 확인하지 않았습니다.</li>
   <li>실제 로봇에서 줄을 풀고 걷는 것은 확인하지 않았습니다. <b>갠트리 없이 데모하지 않습니다.</b></li>
 </ul>
 

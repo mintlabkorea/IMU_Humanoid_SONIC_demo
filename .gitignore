@@ -60,9 +60,7 @@ dist/
 *.egg
 
 # Nested git repos
-GMR/.git/
 GlobalPose/.git/
-TWIST/.git/
 residual_rl_sample/.git/
 Residual_RL/.git/
 
@@ -71,10 +69,9 @@ Final/
 Residual_RL/
 kimodo_refine/
 
-# TWIST training framework (github.com/YanjieZe/TWIST): not part of this repo
-TWIST/legged_gym/
-TWIST/rsl_rl/
-TWIST/pose/
+# The TWIST and GMR code of the paper live in IMU_Humanoid_heading
+TWIST/
+GMR/
 
 # Local Claude Code settings (machine-specific)
 .claude/settings.local.json
