@@ -87,3 +87,7 @@ TWIST/pose/
 
 # Claude Code project instructions (local only)
 CLAUDE.md
+
+# SONIC: official clone (see README) and generated check logs
+GR00T-WholeBodyControl/
+SONIC/verify/out/

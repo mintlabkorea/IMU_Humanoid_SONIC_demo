@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 데모 매뉴얼 (SONIC)</title>
+<style>
+  :root { --ink:#1b1f24; --sub:#57606a; --line:#d0d7de; --paper:#fff; --soft:#f4f6f8; --stop:#b3261e; --stop-soft:#fdeeec; --go:#0b5cad; }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; max-width:860px; padding:32px 24px 64px; background:var(--paper); color:var(--ink);
+         font:17px/1.65 "Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif; word-break:keep-all; }
+  h1 { font-size:30px; line-height:1.3; margin:0 0 4px; }
+  h2 { font-size:22px; margin:44px 0 12px; padding-top:14px; border-top:2px solid var(--ink); }
+  h3 { font-size:18px; margin:24px 0 6px; }
+  p { margin:8px 0; }
+  .sub { color:var(--sub); margin-bottom:24px; }
+  ol, ul { padding-left:1.5em; margin:8px 0; }
+  li { margin:8px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; }
+  th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { font-size:15px; color:var(--sub); font-weight:600; }
+  kbd { display:inline-block; min-width:1.9em; text-align:center; padding:1px 8px; border:1px solid #8c959f; border-bottom-width:3px;
+        border-radius:6px; background:var(--soft); font:600 16px/1.5 ui-monospace,"DejaVu Sans Mono",monospace; }
+  code { font:15px ui-monospace,"DejaVu Sans Mono",monospace; background:var(--soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+  pre { background:var(--soft); padding:12px 14px; border-radius:6px; white-space:pre-wrap; margin:10px 0; }
+  pre code { background:none; padding:0; }
+  .stop { border:3px solid var(--stop); background:var(--stop-soft); border-radius:8px; padding:14px 20px; margin:20px 0; }
+  .stop strong { color:var(--stop); }
+  .stop kbd { font-size:24px; background:#fff; border-color:var(--stop); }
+  .where { color:var(--go); font-weight:700; }
+  @media print { body { font-size:12.5pt; padding:0; max-width:none; } h2 { break-after:avoid; } .stop, tr, li { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<h1>G1 데모 매뉴얼 (SONIC)</h1>
+<p class="sub">IMU 센서 6개를 찬 사람의 동작을 G1이 따라 합니다. 바탕화면의 <b>G1 데모</b> 아이콘으로 시작합니다.</p>
+
+<div class="stop">
+  <p><strong>멈추려면</strong> 로봇 창에서 <kbd>o</kbd> (영문자 오)</p>
+  <p>로봇이 힘을 빼고 주저앉습니다. 갠트리 줄이 받쳐야 합니다. 급할 때 숫자 <kbd>0</kbd>이나 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 누르거나 창을 닫아도 똑같이 멈춥니다.</p>
+</div>
+
+<h2>필요한 사람과 준비물</h2>
+<ul>
+  <li><b>착용자</b> 1명: 센서를 차고 움직입니다.</li>
+  <li><b>조작자</b> 1명: 로봇 창 앞에서 정지 키를 누를 준비를 합니다. 착용자가 겸하지 않습니다.</li>
+  <li>G1, 갠트리, 로봇과 PC를 잇는 랜선</li>
+  <li>Awinda 수신기(USB)와 충전된 센서 6개: 왼팔, 오른팔, 왼다리, 오른다리, 머리, 골반</li>
+</ul>
+
+<h2>시작하기 전에</h2>
+<ol>
+  <li>로봇을 갠트리에 매달고 전원을 켭니다. 발이 바닥에 살짝 닿고 줄이 약간 느슨한 높이로 맞춥니다.</li>
+  <li>로봇 주변을 비웁니다.</li>
+  <li>PC에서 VS Code처럼 무거운 프로그램과 MuJoCo 창을 닫습니다.</li>
+  <li>키보드를 <b>영문 입력 상태</b>로 바꿉니다.</li>
+</ol>
+
+<h2>데모 순서</h2>
+
+<h3>1. 실행</h3>
+<p>바탕화면의 <b>G1 데모</b>를 더블클릭합니다. 창이 두 개 열립니다.</p>
+<table>
+  <tr><th>창 제목</th><th>하는 일</th></tr>
+  <tr><td><span class="where">G1 데모 - 로봇 (SONIC)</span></td><td>로봇을 움직입니다. 키는 전부 이 창에 입력합니다.</td></tr>
+  <tr><td><span class="where">G1 데모 - IMU (GlobalPose)</span></td><td>잠시 뒤 센서 연결용 GUI를 띄웁니다.</td></tr>
+</table>
+
+<h3>2. 센서 연결과 보정 <span class="where">(GUI)</span></h3>
+<ol>
+  <li><b>Scan &amp; Connect</b> → <b>Enable Radio</b>를 누르고, 센서 6개의 <b>St</b> 표시가 모두 초록색이 되는지 봅니다.</li>
+  <li><b>Start Measurement</b>를 누르고 로그에 <code>IMU pipeline ready</code>가 나올 때까지 기다립니다.</li>
+  <li><b>Calibration</b>을 누릅니다. 착용자는 로그 안내대로 합니다.
+    <br>차렷 자세로 3초 정지 → 앞으로 <b>한 걸음</b> → 다시 차렷 자세로 정지</li>
+  <li><code>Calibration SUCCESS</code>가 나오면 완료입니다. <code>FAILED</code>면 처음 자리로 돌아가 자동으로 다시 시작되는 안내를 따릅니다.</li>
+</ol>
+<p><b>Start</b>는 아직 누르지 않습니다.</p>
+
+<h3>3. 로봇 세우기 <span class="where">(로봇 창)</span></h3>
+<ol>
+  <li>네트워크를 바꿀지 물으면 <kbd>y</kbd>, <kbd>Enter</kbd>를 누릅니다. 이때부터 PC의 유선 인터넷이 끊깁니다.</li>
+  <li>사전 점검이 <code>RESULT: PASS</code>인지 봅니다.</li>
+  <li>준비 확인 문구를 읽고 맞으면 <kbd>y</kbd>, <kbd>Enter</kbd>를 누릅니다.
+    <br><b>이 순간 로봇의 힘이 빠졌다가, 잠시 뒤 3초에 걸쳐 스스로 기본 자세로 움직입니다.</b></li>
+  <li><code>Init Done</code>이 나오면 <kbd>]</kbd>를 누릅니다. 로봇이 스스로 균형을 잡습니다.</li>
+  <li>10초쯤 지켜봅니다. 떨림이 커지거나 한쪽으로 쏠리면 <kbd>o</kbd>로 멈춥니다.</li>
+</ol>
+
+<h3>4. 따라 하기</h3>
+<ol>
+  <li><span class="where">GUI</span>에서 <b>Start</b>를 누릅니다. 로그에 <code>[SONIC] streaming SMPL</code>이 나오면 보내는 중입니다.</li>
+  <li>착용자는 로봇과 같은 자세(팔을 내린 차렷)로 섭니다.</li>
+  <li><span class="where">로봇 창</span>에서 <kbd>Enter</kbd>를 누릅니다. <code>ZMQ STREAMING MODE: ENABLED</code>가 나오고 로봇이 따라 합니다.</li>
+  <li>천천히, 작은 동작부터 합니다. 팔 들기 → 양팔 벌리기 → 무게 이동 → 제자리걸음 순서입니다.</li>
+</ol>
+<p>로봇은 약 0.3초 늦게 따라옵니다. 손목과 발목은 센서가 없어 따라 하지 않습니다.</p>
+
+<h3>5. 끝내기</h3>
+<ol>
+  <li>착용자가 차렷 자세로 돌아온 뒤, <span class="where">로봇 창</span>에서 <kbd>Enter</kbd>로 따라 하기를 끕니다.</li>
+  <li>갠트리 줄이 로봇을 받칠 수 있는지 확인합니다.</li>
+  <li><span class="where">로봇 창</span>에서 <kbd>o</kbd>를 누릅니다. 로봇이 주저앉고 <code>Stop</code>이 나옵니다.</li>
+  <li><span class="where">GUI</span>에서 <b>Stop</b> → <b>QUIT</b>를 누릅니다.</li>
+  <li>인터넷을 다시 쓰려면 터미널에서 <code>nmcli con up Lab</code>을 실행합니다.</li>
+</ol>
+<p>로봇의 원래 보행 기능(리모컨 조종)은 데모를 시작할 때 꺼진 채로 남습니다. 다시 쓰려면 로봇 전원을 껐다 켭니다.</p>
+
+<h2>로봇 창의 키</h2>
+<table>
+  <tr><th>키</th><th>동작</th></tr>
+  <tr><td><kbd>]</kbd></td><td>정책 시작. 로봇이 스스로 섭니다.</td></tr>
+  <tr><td><kbd>Enter</kbd></td><td>따라 하기 켜기/끄기. 켜는 순간 로봇이 착용자의 자세로 바로 움직이므로, 켤 때마다 차렷 자세로 맞춥니다. 끄면 로봇은 처음 선 자세로 돌아갑니다.</td></tr>
+  <tr><td><kbd>i</kbd></td><td>정면 다시 맞추기. 로봇이 착용자와 다른 방향으로 돌아가 있을 때 씁니다.</td></tr>
+  <tr><td><kbd>o</kbd></td><td><b>정지.</b> 로봇이 힘을 빼고 주저앉고 프로그램이 끝납니다.</td></tr>
+</table>
+
+<h2>바로 멈춰야 하는 경우</h2>
+<ul>
+  <li>따라 하기를 켠 순간 로봇이 크게 튀거나 몸통이 돌아갈 때</li>
+  <li>착용자가 가만히 있는데 로봇이 발을 떼거나 걸으려 할 때</li>
+  <li>떨림이 점점 커질 때</li>
+</ul>
+<p><kbd>o</kbd>를 눌러도 반응이 없으면 <kbd>Ctrl</kbd>+<kbd>\</kbd>로 프로그램을 강제로 끊습니다. 힘 빼기 명령 없이 끊기므로 마지막 수단입니다.</p>
+
+<h2>문제가 생기면</h2>
+<table>
+  <tr><th>증상</th><th>확인할 것</th></tr>
+  <tr><td>아이콘을 눌러도 안 열림</td><td>아이콘 우클릭 → <b>실행 허용</b>(Allow Launching)을 한 번 누릅니다.</td></tr>
+  <tr><td>사전 점검에서 <code>0.0 Hz</code>, <code>FAIL</code></td><td>로봇 전원과 랜선을 확인하고, 부팅이 끝날 때까지 1~2분 기다렸다가 다시 실행합니다.</td></tr>
+  <tr><td>"프로필 전환 실패"</td><td>랜선을 확인합니다. 원격 접속 중이면 PC 앞에서 직접 실행합니다.</td></tr>
+  <tr><td>"다른 프로그램이 켜져 있습니다"</td><td>로봇을 움직이는 프로그램이 이미 있습니다. 그 창을 먼저 종료합니다.</td></tr>
+  <tr><td>"한글 입력 상태라면…"</td><td>한/영 키를 누르고 다시 실행합니다.</td></tr>
+  <tr><td><kbd>Enter</kbd>를 눌렀는데 안 따라 함</td><td>GUI에서 <b>Start</b>를 눌렀는지, 로그에 <code>[SONIC] streaming SMPL</code>이 있는지 봅니다.</td></tr>
+  <tr><td>로봇이 엉뚱한 쪽을 봄</td><td>착용자가 정면을 보고 선 뒤 <kbd>i</kbd>를 누릅니다.</td></tr>
+  <tr><td>GUI 로그에 <code>GPNet stale</code></td><td>센서 신호가 0.5초 넘게 끊겼습니다. 로봇은 마지막 자세로 멈춰 있습니다. <kbd>Enter</kbd>로 따라 하기를 끄고 센서 배터리와 수신기를 확인합니다.</td></tr>
+</table>
+
+<h2>로봇 없이 연습하기</h2>
+<p>같은 순서를 MuJoCo 화면 속 로봇으로 연습할 수 있습니다. 터미널에서 실행합니다.</p>
+<pre><code>~/IMU_Humanoid/SONIC/demo/demo.sh rehearse</code></pre>
+<p><kbd>]</kbd>를 누른 뒤 MuJoCo 창을 클릭하고 <kbd>7</kbd>을 두 번 눌러 로봇을 바닥까지 내린 다음 <kbd>9</kbd>로 줄을 풉니다. 바로 <kbd>9</kbd>를 누르면 떨어지면서 넘어질 수 있습니다. 나머지는 실제 데모와 같습니다.</p>
+
+<h2>확인된 범위</h2>
+<ul>
+  <li>실제 로봇: 갠트리에서 안정적으로 서는 것까지 확인했습니다(2026-12-15).</li>
+  <li>시뮬레이션: 센서를 찬 사람의 동작 따라 하기, 녹화된 걷기·회전·스쿼트·킥을 확인했습니다.</li>
+  <li>실제 로봇에서 줄을 풀고 걷는 것은 확인하지 않았습니다. <b>갠트리 없이 데모하지 않습니다.</b></li>
+</ul>
+
+</body>
+</html>
